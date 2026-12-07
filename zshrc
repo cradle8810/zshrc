@@ -267,10 +267,11 @@ alias g='wget --timestamping'
 alias yt-dlp-s="yt-dlp --cookies-from-browser firefox+gnomekeyring \
   --js-runtimes deno://home/hayato/.deno/bin/deno --remote-components ejs:github \
   --live-from-start -R infinite --fragment-retries infinite --file-access-retries infinite --wait-for-video 100 \
-  --embed-thumbnail --embed-metadata --add-metadata --embed-info-json --embed-subs --embed-chapters \
+  --embed-thumbnail --embed-metadata --embed-info-json --embed-subs --embed-chapters \
   --use-postprocessor FixupMtime:mtime_key=upload_date \
   --audio-multistreams \
   -f 'bv*[vcodec^=avc]+mergeall[vcodec=none][ext=m4a]/bv*[vcodec^=avc]+mergeall[vcodec=none]/b[ext=mp4]/b' \
+  --merge-output-format mkv \
   --windows-filenames --trim-filenames 150 \
   -o '%(title).150B'"
 
@@ -306,3 +307,5 @@ fi
 
 # 起動確認
 date
+
+. "$HOME/.local/bin/env"
